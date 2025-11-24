@@ -1,207 +1,199 @@
-# Resume System - Job Vacancy Management
+# Sistema de Cadastro de Currículos - Gerenciamento de Vagas de Emprego
 
-A web-based system for managing job vacancies and resume submissions, with separate interfaces for Administrators and regular Users.
+Sistema web para gerenciar vagas de emprego e submissões de currículos, com interfaces separadas para Administradores e Usuários regulares.
 
-## Features
+## Funcionalidades
 
-### Admin Features
-- Create, edit, and delete job vacancies
-- View all applications for each vacancy
-- Download and view applicant resumes (PDF)
-- Update application status (Pending, Reviewed, Accepted, Rejected)
+### Funcionalidades do Administrador
+- Criar, editar e excluir vagas de emprego
+- Visualizar todas as candidaturas de cada vaga
+- Baixar e visualizar currículos dos candidatos (PDF)
+- Atualizar status das candidaturas (Pendente, Revisado, Aceito, Rejeitado)
 
-### User Features
-- Register and login to the system
-- Upload PDF resume
-- Browse available job vacancies
-- Apply for job vacancies
-- View application status
-- Track all submitted applications
+### Funcionalidades do Usuário
+- Cadastrar-se e fazer login no sistema
+- Enviar currículo em PDF
+- Navegar pelas vagas de emprego disponíveis
+- Candidatar-se a vagas de emprego
+- Visualizar status das candidaturas
+- Acompanhar todas as candidaturas enviadas
 
-## Technology Stack
+## Stack Tecnológico
 
 - **Backend**: Spring Boot 4.0.0
-- **Database**: H2 (in-memory database)
-- **Security**: Spring Security with role-based access control
-- **Frontend**: Thymeleaf templates with Bootstrap 5
-- **File Storage**: Local file system for PDF resumes
+- **Banco de Dados**: H2 (banco de dados em memória)
+- **Segurança**: Spring Security com controle de acesso baseado em roles
+- **Frontend**: Templates Thymeleaf com Bootstrap 5
+- **Armazenamento de Arquivos**: Sistema de arquivos local para currículos PDF
 
-## Getting Started
+## Como Começar
 
-### Prerequisites
+### Pré-requisitos
 
-- Java 17 or higher
+- Java 17 ou superior
 - Maven 3.6+
 
-### Installation
+### Instalação
 
-1. Clone the repository or navigate to the project directory
-2. Build the project:
+1. Clone o repositório ou navegue até o diretório do projeto
+2. Compile o projeto:
    ```bash
    mvn clean install
    ```
 
-3. Run the application:
+3. Execute a aplicação:
    ```bash
    mvn spring-boot:run
    ```
 
-4. Access the application at: `http://localhost:8080`
+4. Acesse a aplicação em: `http://localhost:8080`
 
-### Default Admin Account
+### Conta de Administrador Padrão
 
-On first startup, a default admin account is automatically created:
-- **Username**: `admin`
-- **Password**: `admin123`
+Na primeira inicialização, uma conta de administrador padrão é criada automaticamente:
+- **Nome de Usuário**: `admin`
+- **Senha**: `admin123`
 
-**Important**: Change the default admin password after first login!
+**Importante**: Altere a senha padrão do administrador após o primeiro login!
 
-## Usage Guide
+## Guia de Uso
 
-### For Administrators
+### Para Administradores
 
-1. **Login** with admin credentials
-2. **Create Job Vacancies**:
-   - Click "Create New Vacancy" on the admin dashboard
-   - Fill in job title, company, location, description, and requirements
-   - Click "Create Vacancy"
+1. **Login** com credenciais de administrador
+2. **Criar Vagas de Emprego**:
+   - Clique em "Criar Nova Vaga" no painel do administrador
+   - Preencha o cargo, empresa, localização, descrição e requisitos
+   - Clique em "Criar Vaga"
 
-3. **View Applications**:
-   - Click "View Applications" on any vacancy card
-   - See all applicants with their details
-   - Download resumes by clicking "View Resume"
-   - Update application status using the dropdown menu
+3. **Visualizar Candidaturas**:
+   - Clique em "Ver Candidaturas" em qualquer card de vaga
+   - Veja todos os candidatos com seus detalhes
+   - Baixe currículos clicando em "Ver Currículo"
+   - Atualize o status da candidatura usando o menu dropdown
 
-4. **Manage Vacancies**:
-   - Edit vacancy details or deactivate/activate vacancies
-   - Delete vacancies if needed
+4. **Gerenciar Vagas**:
+   - Edite detalhes da vaga ou desative/ative vagas
+   - Exclua vagas se necessário
 
-### For Regular Users
+### Para Usuários Regulares
 
-1. **Register**:
-   - Click "Register" on the login page
-   - Fill in your details (Full Name, Username, Email, Password)
-   - Click "Register"
+1. **Cadastro**:
+   - Clique em "Cadastrar-se" na página de login
+   - Preencha seus dados (Nome Completo, Nome de Usuário, E-mail, Senha)
+   - Aceite os Termos de Uso
+   - Clique em "Cadastrar"
 
-2. **Upload Resume**:
-   - After login, go to your dashboard
-   - Click "Upload Resume (PDF)"
-   - Select a PDF file (max 10MB)
-   - Click "Upload Resume"
+2. **Enviar Currículo**:
+   - Após o login, vá para seu painel
+   - Clique em "Enviar Currículo (PDF)"
+   - Selecione um arquivo PDF (máximo 10MB)
+   - Clique em "Enviar Currículo"
 
-3. **Browse Vacancies**:
-   - Click "Browse Vacancies" or "Vacancies" in the navigation
-   - View all available job positions
-   - Click "View Details" to see full job description
+3. **Navegar pelas Vagas**:
+   - Clique em "Ver Vagas" ou "Vagas" na navegação
+   - Visualize todas as posições de trabalho disponíveis
+   - Clique em "Ver Detalhes" para ver a descrição completa da vaga
 
-4. **Apply for Jobs**:
-   - Open a job vacancy details page
-   - Optionally add a cover letter
-   - Click "Submit Application"
-   - Track your application status on your dashboard
+4. **Candidatar-se a Vagas**:
+   - Abra uma página de detalhes da vaga
+   - Opcionalmente adicione uma carta de apresentação
+   - Clique em "Enviar Candidatura"
+   - Acompanhe o status da sua candidatura no seu painel
 
-## Project Structure
+## Estrutura do Projeto
 
 ```
 src/main/java/matheus/zenere/sistemadecadastrodecurriculos/
 ├── config/
-│   ├── SecurityConfig.java          # Spring Security configuration
-│   └── DataInitializer.java         # Creates default admin user
+│   ├── SecurityConfig.java          # Configuração do Spring Security
+│   └── DataInitializer.java         # Cria usuário administrador padrão
 ├── controller/
-│   ├── AdminController.java         # Admin endpoints
-│   ├── AuthController.java          # Registration endpoint
-│   ├── HomeController.java          # Home and dashboard routing
-│   └── UserController.java          # User endpoints
+│   ├── AdminController.java         # Endpoints do administrador
+│   ├── AuthController.java          # Endpoint de cadastro
+│   ├── HomeController.java          # Roteamento inicial e dashboard
+│   └── UserController.java          # Endpoints do usuário
 ├── model/
-│   ├── Application.java             # Application entity
-│   ├── ApplicationStatus.java       # Application status enum
-│   ├── JobVacancy.java              # Job vacancy entity
-│   ├── Resume.java                  # Resume entity
-│   ├── Role.java                    # User role enum
-│   └── User.java                    # User entity
+│   ├── Application.java             # Entidade de candidatura
+│   ├── ApplicationStatus.java       # Enum de status da candidatura
+│   ├── JobVacancy.java              # Entidade de vaga de emprego
+│   ├── Resume.java                  # Entidade de currículo
+│   ├── Role.java                    # Enum de role do usuário
+│   └── User.java                    # Entidade de usuário
 ├── repository/
-│   ├── ApplicationRepository.java   # Application data access
-│   ├── JobVacancyRepository.java   # Job vacancy data access
-│   ├── ResumeRepository.java        # Resume data access
-│   └── UserRepository.java          # User data access
+│   ├── ApplicationRepository.java   # Acesso a dados de candidaturas
+│   ├── JobVacancyRepository.java   # Acesso a dados de vagas
+│   ├── ResumeRepository.java        # Acesso a dados de currículos
+│   └── UserRepository.java          # Acesso a dados de usuários
 └── service/
-    ├── ApplicationService.java      # Application business logic
-    ├── FileStorageService.java      # File upload/download handling
-    ├── JobVacancyService.java       # Job vacancy business logic
-    ├── ResumeService.java           # Resume business logic
-    └── UserService.java             # User and authentication logic
+    ├── ApplicationService.java      # Lógica de negócio de candidaturas
+    ├── FileStorageService.java      # Manipulação de upload/download de arquivos
+    ├── JobVacancyService.java       # Lógica de negócio de vagas
+    ├── ResumeService.java           # Lógica de negócio de currículos
+    └── UserService.java             # Lógica de usuários e autenticação
 ```
 
-## Configuration
+## Configuração
 
-### Database
-The application uses H2 in-memory database by default. Database console is available at:
+### Banco de Dados
+A aplicação usa o banco de dados H2 em memória por padrão. O console do banco de dados está disponível em:
 `http://localhost:8080/h2-console`
 
 - JDBC URL: `jdbc:h2:mem:testdb`
 - Username: `sa`
-- Password: (empty)
+- Password: (vazio)
 
-### File Storage
-Uploaded resumes are stored in the `uploads/resumes` directory (created automatically).
+### Armazenamento de Arquivos
+Os currículos enviados são armazenados no diretório `uploads/resumes` (criado automaticamente).
 
-To change the upload directory, modify `file.upload-dir` in `application.properties`.
+Para alterar o diretório de upload, modifique `file.upload-dir` no `application.properties`.
 
-### Security
-- Role-based access control (ADMIN and USER roles)
-- Password encryption using BCrypt
-- Session-based authentication
+### Segurança
+- Controle de acesso baseado em roles (roles ADMIN e USER)
+- Criptografia de senha usando BCrypt
+- Autenticação baseada em sessão
 
-## API Endpoints
+## Endpoints da API
 
-### Public Endpoints
-- `GET /` - Redirects to dashboard
-- `GET /login` - Login page
-- `GET /register` - Registration page
-- `POST /register` - User registration
+### Endpoints Públicos
+- `GET /` - Redireciona para o dashboard
+- `GET /login` - Página de login
+- `GET /register` - Página de cadastro
+- `GET /terms` - Página de Termos de Uso
+- `POST /register` - Cadastro de usuário
 
-### User Endpoints (requires USER or ADMIN role)
-- `GET /user/dashboard` - User dashboard
-- `GET /user/vacancies` - List all active vacancies
-- `GET /user/vacancies/{id}` - View vacancy details
-- `POST /user/vacancies/{id}/apply` - Apply for a vacancy
-- `GET /user/resume/upload` - Upload resume page
-- `POST /user/resume/upload` - Upload resume file
+### Endpoints do Usuário (requer role USER ou ADMIN)
+- `GET /user/dashboard` - Painel do usuário
+- `GET /user/vacancies` - Listar todas as vagas ativas
+- `GET /user/vacancies/{id}` - Visualizar detalhes da vaga
+- `POST /user/vacancies/{id}/apply` - Candidatar-se a uma vaga
+- `GET /user/resume/upload` - Página de upload de currículo
+- `POST /user/resume/upload` - Enviar arquivo de currículo
 
-### Admin Endpoints (requires ADMIN role)
-- `GET /admin/dashboard` - Admin dashboard
-- `GET /admin/vacancies/new` - Create vacancy form
-- `POST /admin/vacancies` - Create new vacancy
-- `GET /admin/vacancies/{id}/edit` - Edit vacancy form
-- `POST /admin/vacancies/{id}` - Update vacancy
-- `POST /admin/vacancies/{id}/delete` - Delete vacancy
-- `GET /admin/vacancies/{id}/applications` - View applications
-- `GET /admin/applications/{id}/resume` - Download resume
-- `POST /admin/applications/{id}/status` - Update application status
+### Endpoints do Administrador (requer role ADMIN)
+- `GET /admin/dashboard` - Painel do administrador
+- `GET /admin/vacancies/new` - Formulário de criação de vaga
+- `POST /admin/vacancies` - Criar nova vaga
+- `GET /admin/vacancies/{id}/edit` - Formulário de edição de vaga
+- `POST /admin/vacancies/{id}` - Atualizar vaga
+- `POST /admin/vacancies/{id}/delete` - Excluir vaga
+- `GET /admin/vacancies/{id}/applications` - Visualizar candidaturas
+- `GET /admin/applications/{id}/resume` - Baixar currículo
+- `POST /admin/applications/{id}/status` - Atualizar status da candidatura
 
-## Development Notes
+## Notas de Desenvolvimento
 
-- The application uses Spring Boot DevTools for hot reloading
-- H2 database is reset on each application restart
-- File uploads are limited to 10MB
-- Only PDF files are accepted for resume uploads
+- A aplicação usa Spring Boot DevTools para hot reloading
+- O banco de dados H2 é reiniciado a cada reinicialização da aplicação
+- Uploads de arquivos são limitados a 10MB
+- Apenas arquivos PDF são aceitos para upload de currículos
+- O sistema está totalmente em português brasileiro
+- Termos de Uso são obrigatórios no cadastro
 
-## Future Enhancements
+## Licença
 
-Potential improvements:
-- Email notifications for application status changes
-- Resume parsing and keyword extraction
-- Advanced search and filtering for vacancies
-- User profile management
-- Application history and analytics
-- Multi-file resume support
-- Integration with external job boards
+Este projeto foi criado para fins educacionais.
 
-## License
+## Suporte
 
-This project is created for educational purposes.
-
-## Support
-
-For issues or questions, please check the Spring Boot documentation or create an issue in the repository.
-
+Para problemas ou dúvidas, consulte a documentação do Spring Boot ou crie uma issue no repositório.
