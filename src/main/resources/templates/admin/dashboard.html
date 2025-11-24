@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Administrador - Sistema de Cadastro de Currículos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/admin/dashboard">
+                <i class="bi bi-briefcase"></i> Painel Administrativo
+            </a>
+            <div class="navbar-nav ms-auto">
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-link nav-link text-white" style="border: none; background: none;">
+                        <i class="bi bi-box-arrow-right"></i> Sair
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div th:if="${success}" class="alert alert-success alert-dismissible fade show">
+            <span th:text="${success}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show">
+            <span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-briefcase-fill"></i> Vagas de Emprego</h2>
+            <a th:href="@{/admin/vacancies/new}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Criar Nova Vaga
+            </a>
+        </div>
+
+        <div th:if="${vacancies != null && !vacancies.isEmpty()}">
+            <div class="row">
+                <div th:each="vacancy : ${vacancies}" class="col-md-6 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${vacancy.title}"></h5>
+                            <p class="card-text">
+                                <strong>Empresa:</strong> <span th:text="${vacancy.company}"></span><br>
+                                <strong>Localização:</strong> <span th:text="${vacancy.location}"></span><br>
+                                <strong>Status:</strong> 
+                                <span th:if="${vacancy.active}" class="badge bg-success">Ativa</span>
+                                <span th:unless="${vacancy.active}" class="badge bg-secondary">Inativa</span>
+                            </p>
+                            <p class="card-text text-muted" th:text="${#strings.abbreviate(vacancy.description, 100)}"></p>
+                            <div class="btn-group" role="group">
+                                <a th:href="@{'/admin/vacancies/' + ${vacancy.id} + '/applications'}" 
+                                   class="btn btn-sm btn-info">
+                                    <i class="bi bi-eye"></i> Ver Candidaturas
+                                </a>
+                                <a th:href="@{'/admin/vacancies/' + ${vacancy.id} + '/edit'}" 
+                                   class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil"></i> Editar
+                                </a>
+                                <form th:action="@{'/admin/vacancies/' + ${vacancy.id} + '/delete'}" 
+                                      method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-danger" 
+                                            onclick="return confirm('Tem certeza que deseja excluir esta vaga?')">
+                                        <i class="bi bi-trash"></i> Excluir
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div th:if="${vacancies == null || vacancies.isEmpty()}" class="alert alert-info">
+            Nenhuma vaga criada ainda. <a th:href="@{/admin/vacancies/new}">Crie sua primeira vaga</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

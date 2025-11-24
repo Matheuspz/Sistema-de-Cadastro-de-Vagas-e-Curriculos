@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vagas de Emprego - Sistema de Cadastro de Currículos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/user/dashboard">
+                <i class="bi bi-briefcase"></i> Sistema de Cadastro de Currículos
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link text-white" th:href="@{/user/dashboard}">Painel</a>
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-link nav-link text-white" style="border: none; background: none;">
+                        <i class="bi bi-box-arrow-right"></i> Sair
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div th:if="${success}" class="alert alert-success alert-dismissible fade show">
+            <span th:text="${success}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        <div th:if="${error}" class="alert alert-danger alert-dismissible fade show">
+            <span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <h2 class="mb-4"><i class="bi bi-briefcase-fill"></i> Vagas de Emprego Disponíveis</h2>
+
+        <div th:if="${vacancies != null && !vacancies.isEmpty()}">
+            <div class="row">
+                <div th:each="vacancy : ${vacancies}" class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${vacancy.title}"></h5>
+                            <p class="card-text">
+                                <strong><i class="bi bi-building"></i> Empresa:</strong> 
+                                <span th:text="${vacancy.company}"></span><br>
+                                <strong><i class="bi bi-geo-alt"></i> Localização:</strong> 
+                                <span th:text="${vacancy.location}"></span>
+                            </p>
+                            <p class="card-text text-muted" 
+                               th:text="${#strings.abbreviate(vacancy.description, 150)}"></p>
+                            <a th:href="@{'/user/vacancies/' + ${vacancy.id}}" 
+                               class="btn btn-primary">
+                                <i class="bi bi-eye"></i> Ver Detalhes
+                            </a>
+                        </div>
+                        <div class="card-footer text-muted">
+                            <small>Publicada em: <span th:text="${#temporals.format(vacancy.createdAt, 'dd/MM/yyyy')}"></span></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div th:if="${vacancies == null || vacancies.isEmpty()}" class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Nenhuma vaga de emprego disponível no momento. Por favor, verifique novamente mais tarde.
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
